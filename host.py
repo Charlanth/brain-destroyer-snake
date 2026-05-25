@@ -13,7 +13,7 @@ Memory map (configure WIDTH/HEIGHT in this file):
   7  snake_len
   8+ snake body as (x, y) pairs, head first — up to MAX_SNAKE cells
 
-  BOARD_ORIGIN ..  board[W*y + x]: 0 empty, 1 snake, 2 food, 3 wall
+  BOARD_ORIGIN ..  board[W*y + x]: 0 empty, 255 snake, 2 food, 3 wall
 
 Input: each ',' reads one byte from the host (last arrow key, or 0).
 Output: each '.' is printed to the debug console (optional).
@@ -206,7 +206,7 @@ def read_board(tape: list[int]) -> list[list[int]]:
 
 
 def cell_color(v: int) -> tuple[int, int, int]:
-    if v == 1:
+    if v == 255:
         return SNAKE
     if v == 2:
         return FOOD
@@ -273,6 +273,16 @@ def draw_hud(
         screen.blit(surf, (x, y))
         x += surf.get_width() + 4
 
+    y += 26
+    screen.blit(small.render("Tape cells 96–99:", True, MUTED), (x0, y))
+    y += 22
+    x = x0
+    for i in range(96, 100):
+        color = ACCENT if i == runner.ptr else TEXT
+        surf = small.render(f"{tape[i]:3d}", True, color)
+        screen.blit(surf, (x, y))
+        x += surf.get_width() + 4
+
     if runner.output:
         y += 28
         text = "".join(runner.output[-40:])
@@ -281,7 +291,7 @@ def draw_hud(
         y += 20
         screen.blit(small.render(text[-38:], True, TEXT), (x0, y))
 
-    y = screen.get_height() - 120
+    y += 20
     hints = [
         "Arrows / WASD → input on ','",
         "P pause   R reset   F5 reload snake.bf",

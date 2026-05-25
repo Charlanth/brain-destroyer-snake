@@ -97,18 +97,30 @@
     >>>[-<<<+>>>] # Copy cell 11 to cell 8
     < # Move to cell 10
     [>>>+<<<-] # Add 1 to cell 13 for every unit of cell 10
-
     <<<<<<<<<< # Move to cell 0
 
-    # Draw new head
-    >>>>>>>>>>>>>[ # Copy cell 13 to cell 99
+    # Copy cell 13 to cell 97 and cell 98
+    >>>>>>>>>>>>>[ 
         >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> # Move 50 cells right
-        >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> # Move 36 cells right
-        # Should be at cell 99
-        + 
+        >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> # Move 34 cells right
+        >+ # Increment cell 98
         <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< # Move 50 cells left
-        <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< # Move 50 cells left
+        <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< # Move 35 cells left
         -
     ]
+
+    # Move to cell 99
+    >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> # Move 50 cells right
+    >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> # Move 35 cells right
+
+    <[->>[>]+[<]<] # Glides to all cells until the cell that should have the head is reached
+    >>[>]-<[-<] # draw a 255 value at the head and goes back picking up the trash
+
+    # Return to cell 13
+    <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< # Move 50 cells left
+    <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< # Move 34 cells left
+
+    # Idea: instead of x y store directly the position as a single cell
+
     <<<<<<<<<<<<< # Move back to cell 0
 ]
